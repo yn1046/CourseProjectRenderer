@@ -1,0 +1,12 @@
+# Compiled output / build artifacts
+/target/
+debug/
+
+# rustfmt backup files
+**/*.rs.bk
+
+# MSVC debugging info
+*.pdb
+
+# Cargo.lock is committed on purpose: this is a binary (application), not a
+# library, so a reproducible lockfile is desirable. Do NOT ignore it.

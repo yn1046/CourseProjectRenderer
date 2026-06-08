@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:haqr.eu)",
+      "Bash(rustc --version)",
+      "Bash(cargo --version)",
+      "Bash(rustup target *)",
+      "PowerShell($ErrorActionPreference='SilentlyContinue'; rustc --version; cargo --version; rustup --version; \"---WHERE---\"; \\(Get-Command cargo\\).Source; \\(Get-Command rustc\\).Source)",
+      "PowerShell(& \"$env:USERPROFILE\\\\.cargo\\\\bin\\\\cargo.exe\" build 2>&1 | Select-Object -Last 60)",
+      "Bash(env)"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+[package]
+name = "course_project_renderer"
+version = "0.1.0"
+edition = "2021"
+description = "Software renderer (tinyrenderer-style) drawn into a Win32 window. Only set_pixel is used from the OS; all rasterization math is implemented from scratch."
+
+[dependencies]
+# image is used ONLY to decode .png/.jpg texture files into raw pixels.
+# It is NOT used for any rendering. All drawing is done by our own set_pixel.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tga", "bmp", "tiff"] }
+
+[dependencies.windows]
+version = "0.58"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_LibraryLoader",
+]
+
+# Rendering thousands of triangles per frame is far too slow in an unoptimized
+# debug build, so we optimize even in dev to keep interaction smooth.
+[profile.dev]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = true
