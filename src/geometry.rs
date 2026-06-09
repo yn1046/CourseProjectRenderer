@@ -201,6 +201,19 @@ impl Mat4 {
         r
     }
 
+    /// Symmetric orthographic projection (used for the directional-light shadow
+    /// pass). Maps the box [-r,r] x [-r,r] x [near,far] (in view space) onto the
+    /// clip cube. Unlike perspective it preserves parallelism: w stays 1, so
+    /// there is no foreshortening — appropriate for a far-away directional light.
+    pub fn orthographic(r: f32, near: f32, far: f32) -> Self {
+        let mut m = Mat4::identity();
+        m.m[0][0] = 1.0 / r;
+        m.m[1][1] = 1.0 / r;
+        m.m[2][2] = -2.0 / (far - near);
+        m.m[2][3] = -(far + near) / (far - near);
+        m
+    }
+
     /// Perspective projection matrix mapping a view-space frustum to the clip
     /// cube. After multiplication the w-component holds -z_eye, so the later
     /// perspective divide produces foreshortening proportional to depth.
